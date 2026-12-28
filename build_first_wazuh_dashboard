@@ -1,5 +1,0 @@
-# how to build your first Wazuh Dashboard from zero.
-
-### Note: You need to have your Wazuh manager setup and at least one agent connected. 
-
-# 1-**Windows 11 Failed Login Attempts (Event ID 4625):** Tracks brute-force and unauthorized login attempts on the Windows endpoint.
