@@ -15,22 +15,20 @@ Welcome to the dashboard building guide for my Home SOC Lab! In this walkthrough
 ## General Steps: How to Create a Dashboard in Wazuh
 Before building each specific visual, follow these baseline steps inside the Wazuh web interface:
 
-1. Log in to your **Wazuh Dashboard** in your browser.
+1. Log in to your **Wazuh Dashboard** in your browser using the password giving after installing the app.
 2. Click the **upper-left menu icon** (hamburger menu), scroll down to **OpenSearch Dashboards**, and select **Visualize**.
-3. Click **Create visualization** and choose your preferred chart type (e.g., **Metric**, **Vertical Bar**, **Pie**, or **Data Table**).
-4. Select the `wazuh-alerts-*` index pattern as your data source.
+3. Click **Create visualization** and select the visualization given in each step.
+4. Select the `wazuh-archives-*` index pattern as your data source.
 5. Apply the specific filter/query for the dashboard you are building (listed below), click **Update**, and then click **Save**.
 6. Navigate to **Dashboards** > **Create new dashboard**, click **Add**, and select your saved visualizations.
-
-![Wazuh Visualize Menu](images/01-visualize-menu.png)
 
 ---
 
 ## Dashboard 1: Windows 11 Failed Logon Attempts
-**Goal:** Detect brute-force attacks, password spraying, or unauthorized login attempts on the Windows 11 endpoint.
+**Goal:** Detect brute-force attacks, password spraying, or unauthorized login attempts on the Windows 11 endpoint + The dashboard gives you more visibility to detect password attacks faster before the impact happens. 
 
 ### Key Event ID Monitored
-* **`4625`**: An account failed to log on.
+* **`4625`**: An account failed to log on for windows.
 
 ### Step-by-Step Setup
 1. In the **Visualize** menu, create a new **Metric** (to show total failed attempts) and a **Data Table** (to show the targeted usernames and source IPs).
@@ -41,7 +39,7 @@ Before building each specific visual, follow these baseline steps inside the Waz
 3. *(Optional)* Split the Data Table rows by `data.win.eventdata.targetUserName` and `data.win.eventdata.ipAddress` to see which accounts are being targeted.
 4. Save the visualizations and add them to your **Windows Failed Logons** dashboard.
 
-![Windows Failed Logons Dashboard](images/02-win11-failed-logins.png)
+<img width="1512" height="982" alt="Screenshot 2026-11-08 at 6 44 03 PM" src="https://github.com/user-attachments/assets/9d6cb186-d1f7-474e-9686-563fe79fded0" />
 
 ---
 
@@ -70,7 +68,7 @@ Before building each specific visual, follow these baseline steps inside the Waz
 3. Group the data by `data.win.system.eventID` and `data.win.eventdata.targetUserName` to clearly see what action occurred and which account was affected.
 4. Save and add the visual to your **Windows Account Auditing** dashboard.
 
-![Suspicious Windows Security Events Dashboard](images/03-win11-security-events.png)
+<img width="1512" height="982" alt="Screenshot 2026-12-24 at 3 03 19 PM" src="https://github.com/user-attachments/assets/4709f7d9-d714-4232-af93-e5e9c365ca68" />
 
 ---
 
@@ -87,7 +85,8 @@ Before building each specific visual, follow these baseline steps inside the Waz
 3. Split the chart by `data.srcip` (Source IP) and `data.dstuser` (Target Username) to identify where the login attempts are coming from.
 4. Save and add the visualization to your **Ubuntu SSH Monitoring** dashboard.
 
-![Ubuntu SSH Failed Logins Dashboard](images/04-ubuntu-ssh-failed.png)
+<img width="1512" height="982" alt="Screenshot 2026-12-24 at 3 17 49 PM" src="https://github.com/user-attachments/assets/e947936a-476a-4f1f-80a6-e5061afb7512" />
+
 
 ---
 
